@@ -1,0 +1,255 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg-primary:#ffffff;--bg-secondary:#f5f4f0;--bg-tertiary:#eeede8;
+--text-primary:#1a1a1a;--text-secondary:#666;--text-tertiary:#999;
+--border:rgba(0,0,0,0.12);--border-hover:rgba(0,0,0,0.25);
+--card-bg:#ffffff;--thumb-brain1:#e8f4fd;--thumb-brain2:#f0e6ff;
+--sidebar-bg:#f5f4f0;--main-bg:#eeede8;
+}
+.dark{
+--bg-primary:#1e1e1e;--bg-secondary:#252525;--bg-tertiary:#181818;
+--text-primary:#f0f0f0;--text-secondary:#a0a0a0;--text-tertiary:#666;
+--border:rgba(255,255,255,0.1);--border-hover:rgba(255,255,255,0.22);
+--card-bg:#252525;--thumb-brain1:#1a2535;--thumb-brain2:#231a35;
+--sidebar-bg:#252525;--main-bg:#181818;
+}
+body{font-family:var(--font-sans);background:var(--main-bg);transition:background 0.3s}
+.app{display:flex;height:100vh;min-height:600px;background:var(--main-bg);transition:background 0.3s}
+.sidebar{width:240px;min-width:240px;background:var(--sidebar-bg);border-right:0.5px solid var(--border);padding:16px 0;display:flex;flex-direction:column;gap:4px;transition:background 0.3s,border-color 0.3s}
+.sidebar-logo{padding:8px 16px 16px;font-size:18px;font-weight:500;color:var(--text-primary);transition:color 0.3s}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:7px 16px;font-size:14px;color:var(--text-secondary);cursor:pointer;border-radius:6px;margin:0 8px;transition:background 0.15s,color 0.3s}
+.sidebar-item:hover{background:var(--bg-primary)}
+.sidebar-item.active{background:var(--bg-primary);color:var(--text-primary);font-weight:500}
+.sidebar-item svg{width:15px;height:15px;flex-shrink:0;opacity:0.7}
+.sidebar-spacer{flex:1}
+.sidebar-bottom{padding:12px 16px}
+.btn-first-app{width:100%;background:var(--text-primary);color:var(--bg-primary);border:none;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:opacity 0.15s,background 0.3s,color 0.3s}
+.btn-first-app:hover{opacity:0.82}
+.btn-first-app svg{width:14px;height:14px;flex-shrink:0}
+.main{flex:1;overflow-y:auto;padding:32px 36px;background:var(--main-bg);transition:background 0.3s}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-title{font-size:26px;font-weight:500;color:var(--text-primary);transition:color 0.3s}
+.header-right{display:flex;align-items:center;gap:10px}
+.btn-theme{width:36px;height:36px;border-radius:50%;border:0.5px solid var(--border);background:var(--bg-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0}
+.btn-theme:hover{border-color:var(--border-hover);transform:scale(1.08)}
+.btn-theme svg{width:17px;height:17px;color:var(--text-secondary);transition:color 0.3s}
+.btn-new{background:var(--text-primary);color:var(--bg-primary);border:none;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:opacity 0.15s,background 0.3s,color 0.3s}
+.btn-new:hover{opacity:0.85}
+.tabs{display:flex;border-bottom:0.5px solid var(--border);margin-bottom:24px;transition:border-color 0.3s}
+.tab{padding:10px 0;margin-right:24px;font-size:14px;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-0.5px;transition:color 0.3s}
+.tab.active{color:var(--text-primary);border-bottom:2px solid var(--text-primary);font-weight:500}
+.filters{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:20px;font-size:13px;border:0.5px solid var(--border);background:var(--bg-primary);color:var(--text-secondary);cursor:pointer;transition:all 0.2s}
+.filter-btn:hover{border-color:var(--border-hover);color:var(--text-primary)}
+.filter-btn.active{background:var(--text-primary);color:var(--bg-primary);border-color:var(--text-primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card-bg);border:0.5px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.15s,background 0.3s}
+.card:hover{border-color:var(--border-hover);transform:translateY(-1px)}
+.card-thumb{height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb-writing{background:#1a1a1a;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px;gap:10px}
+.thumb-highlight{background:#22c55e;color:#fff;font-size:16px;font-weight:600;padding:5px 10px;border-radius:4px;font-family:monospace}
+.thumb-text-muted{color:#666;font-size:11px;line-height:1.5}
+.thumb-prd{background:#e8f0fe;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:16px;padding:20px}
+.dark .thumb-prd{background:#1a2340}
+.thumb-prd-doc{background:#fff;border:0.5px solid #d0d7de;border-radius:8px;padding:12px;width:80px;font-size:9px;color:#666}
+.dark .thumb-prd-doc{background:#252f45;border-color:#334}
+.thumb-prd-badge{background:#4f8ef7;color:#fff;font-size:10px;font-weight:600;padding:3px 7px;border-radius:4px;margin-bottom:6px}
+.thumb-prd-arrow{font-size:20px;color:#4f8ef7}
+.thumb-prd-wire{background:#fff;border:0.5px solid #d0d7de;border-radius:8px;padding:10px;width:80px;display:flex;flex-direction:column;gap:5px}
+.dark .thumb-prd-wire{background:#252f45;border-color:#334}
+.thumb-prd-rect{background:#c0d4fb;border-radius:3px;height:8px}
+.thumb-prd-rect.sm{width:60%;height:6px;background:#e0ebff}
+.thumb-prd-rect.accent{background:#4f8ef7;height:14px;width:50%;border-radius:3px}
+.thumb-slack{background:#f3f0ff;width:100%;height:100%;display:flex;flex-direction:column;gap:8px;padding:20px}
+.dark .thumb-slack{background:#1e1a2e}
+.thumb-slack-bar{background:#fff;border:0.5px solid #d0d7de;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.dark .thumb-slack-bar{background:#2a2540;border-color:#3d3560}
+.thumb-slack-icon{width:20px;height:20px;background:#4a154b;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;flex-shrink:0}
+.thumb-slack-search{font-size:12px;color:#888}
+.thumb-slack-tag{background:#f3f0ff;border:0.5px solid #c9b8ff;border-radius:4px;padding:4px 10px;font-size:11px;color:#6b4fa0;font-weight:500}
+.dark .thumb-slack-tag{background:#2a2040;border-color:#5a3d8a;color:#b48ef7}
+.thumb-notes{background:#f7f6f2;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:16px;padding:20px}
+.dark .thumb-notes{background:#222220}
+.thumb-notes-paper{background:#fff;border:0.5px solid #e0ddd6;border-radius:6px;padding:10px;width:72px;height:90px;display:flex;flex-direction:column;gap:5px}
+.dark .thumb-notes-paper{background:#2e2e2a;border-color:#3e3e38}
+.thumb-notes-line{background:#e8e5df;height:4px;border-radius:2px}
+.dark .thumb-notes-line{background:#3e3e38}
+.thumb-notes-line.short{width:60%}.thumb-notes-line.shorter{width:40%}
+.thumb-arrow-big{font-size:22px;color:#aaa}
+.thumb-notes-list{background:#fff;border:0.5px solid #e0ddd6;border-radius:6px;padding:10px;width:72px;height:90px;display:flex;flex-direction:column;gap:6px}
+.dark .thumb-notes-list{background:#2e2e2a;border-color:#3e3e38}
+.thumb-notes-bullet{display:flex;align-items:center;gap:5px}
+.thumb-notes-dot{width:5px;height:5px;border-radius:50%;background:#888;flex-shrink:0}
+.thumb-notes-line2{background:#e8e5df;height:3px;border-radius:2px;flex:1}
+.dark .thumb-notes-line2{background:#3e3e38}
+.thumb-brain{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--thumb-brain1),var(--thumb-brain2));transition:background 0.3s}
+.thumb-cloud{width:80px;height:60px;background:#fff;border-radius:50px;border:0.5px solid #d0d7de;display:flex;align-items:center;justify-content:center;font-size:24px;color:#aaa}
+.dark .thumb-cloud{background:#2a2a2a;border-color:#444}
+.thumb-flash{background:#f0f4ff;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+.dark .thumb-flash{background:#1a1e2e}
+.flash-card{background:#fff;border:0.5px solid #d0d7de;border-radius:10px;padding:14px 18px;font-size:16px;font-weight:500;color:#222}
+.dark .flash-card{background:#2a2a3a;border-color:#3a3a4a;color:#e0e0e0}
+.flash-card.behind{background:#e8f0fe;color:#4f8ef7;margin-left:-16px;margin-top:12px;z-index:0}
+.dark .flash-card.behind{background:#1e2840;color:#7aaef7}
+.flash-card.front{z-index:1;position:relative}
+.card-label{padding:12px 14px;font-size:13px;color:var(--text-primary);font-weight:500;border-top:0.5px solid var(--border);transition:color 0.3s,border-color 0.3s}
+</style>
+
+<div class="app" id="app">
+  <div class="sidebar">
+    <div class="sidebar-logo">Claude</div>
+    <div class="sidebar-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3l2 2"/></svg>새 채팅
+    </div>
+    <div class="sidebar-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m11 11 2.5 2.5"/></svg>검색
+    </div>
+    <div class="sidebar-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8h6M5 5h6M5 11h4"/></svg>사용자 지정
+    </div>
+    <div style="height:8px"></div>
+    <div class="sidebar-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6z"/><path d="M5 8h6"/></svg>채팅
+    </div>
+    <div class="sidebar-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M5 6h6M5 9h4"/></svg>프로젝트
+    </div>
+    <div class="sidebar-item active">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"/></svg>아티팩트
+    </div>
+    <div class="sidebar-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4,6 2,8 4,10"/><polyline points="12,6 14,8 12,10"/><line x1="9" y1="3" x2="7" y2="13"/></svg>코드
+    </div>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-bottom">
+      <button class="btn-first-app" onclick="sendPrompt('첫 번째 앱을 만들어줘')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l1.5 4.5H14l-3.7 2.7 1.4 4.3L8 11l-3.7 2.5 1.4-4.3L2 6.5h4.5z"/></svg>
+        first app
+      </button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="page-header">
+      <div class="page-title">아티팩트</div>
+      <div class="header-right">
+        <button class="btn-theme" id="themeBtn" onclick="toggleTheme()" title="테마 변경">
+          <svg id="iconSun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" style="width:17px;height:17px">
+            <circle cx="10" cy="10" r="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/><line x1="10" y1="16" x2="10" y2="18"/>
+            <line x1="2" y1="10" x2="4" y2="10"/><line x1="16" y1="10" x2="18" y2="10"/>
+            <line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="14.4" y1="14.4" x2="15.8" y2="15.8"/>
+            <line x1="14.4" y1="4.2" x2="15.8" y2="5.6"/><line x1="4.2" y1="14.4" x2="5.6" y2="15.8"/>
+          </svg>
+          <svg id="iconMoon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" style="width:17px;height:17px;display:none">
+            <path d="M16.5 11.5A7 7 0 0 1 8.5 3.5a7 7 0 1 0 8 8z"/>
+          </svg>
+        </button>
+        <button class="btn-new">새 아티팩트</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="setTab(this)">영감</div>
+      <div class="tab" onclick="setTab(this)">내 아티팩트</div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter(this)">전체</button>
+      <button class="filter-btn" onclick="setFilter(this)">새로운 것 배우기</button>
+      <button class="filter-btn" onclick="setFilter(this)">라이프 핵</button>
+      <button class="filter-btn" onclick="setFilter(this)">게임하기</button>
+      <button class="filter-btn" onclick="setFilter(this)">창의적으로 생각하기</button>
+      <button class="filter-btn" onclick="setFilter(this)">휴식하기</button>
+    </div>
+
+    <div class="grid">
+      <div class="card" onclick="sendPrompt('글쓰기 에디터 아티팩트를 만들어줘')">
+        <div class="card-thumb"><div class="thumb-writing">
+          <div style="font-size:10px;color:#888;font-family:monospace">me and my collegue</div>
+          <div class="thumb-highlight">my colleague and I</div>
+          <div class="thumb-text-muted">Use 'I' instead of 'me' as the subject, put the<br>other person first, and correct the spelling of<br>'colleague'</div>
+        </div></div>
+        <div class="card-label">글쓰기 에디터</div>
+      </div>
+      <div class="card" onclick="sendPrompt('PRD를 프로토타입으로 변환하는 아티팩트를 만들어줘')">
+        <div class="card-thumb"><div class="thumb-prd">
+          <div class="thumb-prd-doc">
+            <div class="thumb-prd-badge">PRD</div>
+            <div style="height:3px;border-radius:2px;margin-bottom:4px;background:#e0e7f5"></div>
+            <div style="height:3px;border-radius:2px;width:70%;margin-bottom:4px;background:#e0e7f5"></div>
+            <div style="height:3px;border-radius:2px;margin-bottom:4px;background:#e0e7f5"></div>
+            <div style="height:3px;border-radius:2px;width:50%;background:#e0e7f5"></div>
+          </div>
+          <div class="thumb-prd-arrow">→</div>
+          <div class="thumb-prd-wire">
+            <div class="thumb-prd-rect"></div><div class="thumb-prd-rect sm"></div>
+            <div style="height:4px"></div><div class="thumb-prd-rect accent"></div>
+            <div style="height:4px"></div><div class="thumb-prd-rect sm"></div>
+          </div>
+        </div></div>
+        <div class="card-label">PRD를 프로토타입으로</div>
+      </div>
+      <div class="card" onclick="sendPrompt('Slack 프로젝트 인사이트 대시보드를 만들어줘')">
+        <div class="card-thumb"><div class="thumb-slack">
+          <div class="thumb-slack-bar">
+            <div class="thumb-slack-icon">S</div>
+            <div class="thumb-slack-search">onboarding</div>
+          </div>
+          <div class="thumb-slack-tag"># ux-feedback</div>
+          <div class="thumb-slack-tag"># proj-onboarding</div>
+        </div></div>
+        <div class="card-label">Slack 프로젝트 인사이트</div>
+      </div>
+      <div class="card" onclick="sendPrompt('원시 노트를 구조화된 문서로 변환하는 아티팩트를 만들어줘')">
+        <div class="card-thumb"><div class="thumb-notes">
+          <div class="thumb-notes-paper">
+            <div class="thumb-notes-line"></div><div class="thumb-notes-line short"></div>
+            <div class="thumb-notes-line"></div><div class="thumb-notes-line shorter"></div>
+            <div class="thumb-notes-line"></div><div class="thumb-notes-line short"></div>
+            <div class="thumb-notes-line shorter"></div>
+          </div>
+          <div class="thumb-arrow-big">→</div>
+          <div class="thumb-notes-list">
+            <div class="thumb-notes-bullet"><div class="thumb-notes-dot"></div><div class="thumb-notes-line2"></div></div>
+            <div class="thumb-notes-bullet"><div class="thumb-notes-dot"></div><div class="thumb-notes-line2"></div></div>
+            <div class="thumb-notes-bullet"><div class="thumb-notes-dot"></div><div class="thumb-notes-line2"></div></div>
+            <div class="thumb-notes-bullet"><div class="thumb-notes-dot" style="background:#4f8ef7"></div><div class="thumb-notes-line2" style="background:#c0d4fb"></div></div>
+            <div class="thumb-notes-bullet"><div class="thumb-notes-dot"></div><div class="thumb-notes-line2"></div></div>
+          </div>
+        </div></div>
+        <div class="card-label">원시 노트 변환기</div>
+      </div>
+      <div class="card" onclick="sendPrompt('브레인스토밍 아이디어 생성기를 만들어줘')">
+        <div class="card-thumb"><div class="thumb-brain">
+          <div class="thumb-cloud">?</div>
+          <div style="font-size:12px;color:#aaa">아이디어를 입력하세요</div>
+        </div></div>
+        <div class="card-label">브레인스토밍 아이디어 생성기</div>
+      </div>
+      <div class="card" onclick="sendPrompt('언어 학습 플래시카드 앱을 만들어줘')">
+        <div class="card-thumb"><div class="thumb-flash">
+          <div style="position:relative;width:120px;height:100px">
+            <div class="flash-card behind" style="position:absolute;bottom:0;left:10px">hola</div>
+            <div class="flash-card front" style="position:absolute;top:0;left:0">你好</div>
+          </div>
+        </div></div>
+        <div class="card-label">플래시카드</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var dark=false;
+function toggleTheme(){
+  dark=!dark;
+  document.getElementById('app').classList.toggle('dark',dark);
+  document.getElementById('iconSun').style.display=dark?'none':'block';
+  document.getElementById('iconMoon').style.display=dark?'block':'none';
+}
+function setTab(el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+function setFilter(el){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+</script>
